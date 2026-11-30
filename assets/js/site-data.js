@@ -2,8 +2,8 @@
 window.RECON1_SITE = {
   brand: {
     name: 'Recon1',
-    tagline: 'Match. Reconcile. Validate.',
-    subhead: 'Real-time, automated transaction reconciliation. Managed for you.',
+    tagline: 'We run your reconciliation.',
+    subhead: 'Fully managed transaction matching, investigation, and sign-off.',
     email: 'info@recon1.co.uk',
     domain: 'https://www.recon1.co.uk'
   },

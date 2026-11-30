@@ -8,22 +8,30 @@
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
 <body>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-mark">R1</span><span>Recon1</span></a><nav class="nav-links" aria-label="Primary">
-        <a href="../platform/index.html" class="">Platform</a>
-        <a href="../industries/index.html" class="">Industries</a>
-        <a href="../personas/index.html" class="active">Personas</a>
-        <a href="../leakage-calculator.html" class="">Leakage Sizer</a>
-        <a href="../blog/index.html" class="">Knowledge</a>
-        <a href="../about.html" class="">About</a>
-      </nav><a class="btn btn-primary btn-sm nav-links" href="../contact.html">Book Discovery</a><button class="menu-toggle" type="button" aria-expanded="false" data-menu-toggle>Menu</button></div><div class="mobile-nav" data-mobile-nav>
-      <a href="../platform/index.html">Platform</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">R1</span><span>Recon1</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../service/index.html">Service</a>
+        <a href="../industries/index.html">Industries</a>
+        <a href="../personas/index.html" class="active">Who it's for</a>
+        <a href="../leakage-calculator.html">Leakage Sizer</a>
+        <a href="../blog/index.html">Knowledge</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-links" href="../contact.html">Book Discovery</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" data-menu-toggle>Menu</button>
+    </div>
+    <div class="mobile-nav" data-mobile-nav>
+      <a href="../service/index.html">Service</a>
       <a href="../industries/index.html">Industries</a>
-      <a href="../personas/index.html">Personas</a>
+      <a href="../personas/index.html">Who it's for</a>
       <a href="../leakage-calculator.html">Leakage Sizer</a>
       <a href="../blog/index.html">Knowledge</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Book Discovery</a>
-    </div></header>
+    </div>
+  </header>
 
 <section class="page-hero"><div class="container">
   <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../personas/index.html">Personas</a> / <span>Head of Payments</span></div>
@@ -46,39 +54,27 @@
     <div class="persona-split">
       <div class="grid-2" style="gap:1.2rem;"><div class="card"><div><span class="pill">Fees</span><h3>The rate card is not what hit the invoice</h3><p>MDR, scheme fees, and extras drift. Nobody is matching billed vs signed at volume.</p></div></div><div class="card"><div><span class="pill">FX</span><h3>Settlement FX carries a quiet mark-up</h3><p>Cross-currency flows convert at the PSP’s rate, not the rate you think you have.</p></div></div><div class="card"><div><span class="pill">Reserves</span><h3>Rolling reserves sit past the release date</h3><p>Held funds that should have come back still sit with the acquirer.</p></div></div><div class="card"><div><span class="pill">Settle</span><h3>Short settlements across too many PSPs</h3><p>Expected vs received is a manual job, so misses age until they are unclaimable.</p></div></div></div>
       
-<div class="diagram-card">
-  <p class="diagram-kicker">Contract vs what was billed</p>
-  <svg viewBox="0 0 560 310" role="img" aria-labelledby="pay-diag-title pay-diag-desc">
-    <title id="pay-diag-title">Rate card, billed fees, and ledger compared</title>
-    <desc id="pay-diag-desc">Signed rate card, PSP invoice and ledger are compared. Variances on fees, FX, reserves and settlements become evidence for the PSP.</desc>
-    <rect x="16" y="24" width="150" height="70" rx="10" fill="#eef2f7" stroke="#dbe3ee"/>
-    <text x="91" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0c1524">Signed rate card</text>
-    <text x="91" y="74" text-anchor="middle" font-size="11" fill="#64748b">fees · FX · reserves</text>
-    <rect x="205" y="24" width="150" height="70" rx="10" fill="#eef2f7" stroke="#dbe3ee"/>
-    <text x="280" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0c1524">PSP invoice</text>
-    <text x="280" y="74" text-anchor="middle" font-size="11" fill="#64748b">what they billed</text>
-    <rect x="394" y="24" width="150" height="70" rx="10" fill="#eef2f7" stroke="#dbe3ee"/>
-    <text x="469" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0c1524">Your ledger</text>
-    <text x="469" y="74" text-anchor="middle" font-size="11" fill="#64748b">what you recognised</text>
-    <path d="M91 94 V120 H469 V94" stroke="#0f766e" stroke-width="2" fill="none"/>
-    <path d="M280 120 V138" stroke="#0f766e" stroke-width="2"/>
-    <rect x="160" y="138" width="240" height="56" rx="10" fill="#0f766e"/>
-    <text x="280" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Variance flagged</text>
-    <rect x="16" y="220" width="122" height="64" rx="10" fill="#0c192c"/>
-    <text x="77" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">Fee drift</text>
-    <text x="77" y="266" text-anchor="middle" font-size="11" fill="#cbd5e1">vs rate card</text>
-    <rect x="151" y="220" width="122" height="64" rx="10" fill="#0c192c"/>
-    <text x="212" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">FX mark-up</text>
-    <text x="212" y="266" text-anchor="middle" font-size="11" fill="#cbd5e1">vs market</text>
-    <rect x="286" y="220" width="122" height="64" rx="10" fill="#0c192c"/>
-    <text x="347" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">Reserves</text>
-    <text x="347" y="266" text-anchor="middle" font-size="11" fill="#cbd5e1">past release</text>
-    <rect x="421" y="220" width="122" height="64" rx="10" fill="#0c192c"/>
-    <text x="482" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">Short settle</text>
-    <text x="482" y="266" text-anchor="middle" font-size="11" fill="#cbd5e1">vs expected</text>
-  </svg>
-  <p class="diagram-caption">Portals show what the PSP wants you to see. This compares it to your contract and your books.</p>
-</div>
+<figure class="shot" aria-label="Dummy exception queue with owners">
+  <div class="shot-chrome"><div class="shot-dots"><span></span><span></span><span></span></div><div class="shot-url">app.recon1.co.uk / northstar / exceptions</div></div>
+  <div class="shot-body">
+    <div class="app-top"><strong>Exception queue</strong><span class="app-meta">Assigned to Priya Shah · Recon1</span></div>
+    <div class="mini-kpis">
+      <div class="kpi"><div class="k">Aged &gt; 7 days</div><div class="v">9</div><div class="s">SLA: close or escalate</div></div>
+      <div class="kpi"><div class="k">With PSP today</div><div class="v">12</div><div class="s">Tickets + evidence packs</div></div>
+      <div class="kpi ok"><div class="k">Closed this week</div><div class="v">38</div><div class="s">Audit trail on every one</div></div>
+    </div>
+    <table class="shot-table">
+      <thead><tr><th>Break</th><th>Why it exists</th><th>Next action</th><th>Age</th></tr></thead>
+      <tbody>
+        <tr class="highlight"><td>Worldpay reserve £184k</td><td>Release date 12 Nov · still held</td><td>PSP ticket WP-44192 · chasing treasury</td><td>18d</td></tr>
+        <tr><td>Checkout FX £28k</td><td>Settled at 1.268 vs contracted mid + 8bps</td><td>Rate evidence sent · await credit</td><td>6d</td></tr>
+        <tr><td>Adyen short £12.9k</td><td>Batch 8831 missing 41 captures</td><td>Matching late file · due today</td><td>2d</td></tr>
+        <tr><td>Nuvei fee drift £9.6k</td><td>Scheme fee passed through above cap</td><td>Contract extract in sign-off pack</td><td>11d</td></tr>
+      </tbody>
+    </table>
+    <div class="shot-foot"><span>Software flags the break. The team finds out why, and fixes it.</span><span>Dummy example</span></div>
+  </div>
+</figure>
 
     </div>
   </div>
@@ -95,7 +91,7 @@
     <span class="eyebrow">How Recon1 helps</span>
     <h2>We check the money against the paper you signed.</h2>
   </div></div>
-  <div class="container grid-2"><div class="card"><div><span class="pill">Validate</span><h3>Contract rules in the matching engine</h3><p>Fees, FX spreads, rounding, and cross-currency settlements with custom tolerances.</p></div><a class="card-link" href="../platform/index.html">Platform rules →</a></div><div class="card"><div><span class="pill">Chase</span><h3>We take the evidence to the PSP</h3><p>The managed team investigates breaks and follows up with the provider.</p></div><a class="card-link" href="../platform/managed-service.html">Managed service →</a></div><div class="card"><div><span class="pill">Reserves</span><h3>Release dates tracked to contract</h3><p>Held rolling reserves checked against due dates, not against the portal balance.</p></div><a class="card-link" href="../blog/unreleased-rolling-reserves-guide.html">Reserves guide →</a></div><div class="card"><div><span class="pill">Size it</span><h3>See fee, FX, and reserve ranges</h3><p>The Leakage Sizer uses volume, fee rate, FX share, and held reserves.</p></div><a class="card-link" href="../leakage-calculator.html">Open Leakage Sizer →</a></div></div>
+  <div class="container grid-2"><div class="card"><div><span class="pill">Validate</span><h3>Contract rules in the matching engine</h3><p>Fees, FX spreads, rounding, and cross-currency settlements with custom tolerances.</p></div><a class="card-link" href="../service/index.html">Platform rules →</a></div><div class="card"><div><span class="pill">Chase</span><h3>We take the evidence to the PSP</h3><p>The managed team investigates breaks and follows up with the provider.</p></div><a class="card-link" href="../service/index.html">Managed service →</a></div><div class="card"><div><span class="pill">Reserves</span><h3>Release dates tracked to contract</h3><p>Held rolling reserves checked against due dates, not against the portal balance.</p></div><a class="card-link" href="../blog/unreleased-rolling-reserves-guide.html">Reserves guide →</a></div><div class="card"><div><span class="pill">Size it</span><h3>See fee, FX, and reserve ranges</h3><p>The Leakage Sizer uses volume, fee rate, FX share, and held reserves.</p></div><a class="card-link" href="../leakage-calculator.html">Open Leakage Sizer →</a></div></div>
 </section>
 <section>
   <div class="container">
@@ -128,5 +124,46 @@
 </section>
 </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="../index.html" style="color:#fff;margin-bottom:0.6rem;"><span class="brand-mark" style="background:#0f766e;">R1</span><span>Recon1</span></a><p style="font-size:0.86rem;color:#94a3b8;">Match. Reconcile. Validate. Managed transaction reconciliation.</p></div><div class="footer-col"><h4>Platform</h4><a href="../platform/index.html">Platform Hub</a><a href="../platform/managed-service.html">Managed Service</a><a href="../platform/five-step-process.html">5-Step Process</a><a href="../leakage-calculator.html">Leakage Sizer</a></div><div class="footer-col"><h4>Industries</h4><a href="../industries/index.html">All Industries</a><a href="../industries/igaming-sportsbook.html">iGaming &amp; Sportsbook</a><a href="../industries/forex-cfd-brokers.html">Forex &amp; CFD Brokers</a><a href="../industries/crypto-exchanges.html">Crypto Exchanges</a><a href="../industries/emis-and-fintechs.html">EMIs &amp; Fintechs</a></div><div class="footer-col"><h4>Personas</h4><a href="../personas/index.html">All Personas</a><a href="../personas/cfo-finance-director.html">CFO / Finance Director</a><a href="../personas/financial-controller.html">Financial Controller</a><a href="../personas/head-of-payments.html">Head of Payments</a><a href="../personas/compliance-risk.html">Compliance &amp; Risk</a></div><div class="footer-col"><h4>Site</h4><a href="../about.html">About &amp; Team</a><a href="../blog/index.html">Knowledge</a><a href="../contact.html">Contact</a></div></div><div class="footer-bottom"><span>© 2026 Recon1 Starter Repo</span><span>info@recon1.co.uk • www.recon1.co.uk</span></div></div></footer>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" style="color:#fff;margin-bottom:0.6rem;"><span class="brand-mark" style="background:#0f766e;">R1</span><span>Recon1</span></a>
+          <p style="font-size:0.86rem;color:#94a3b8;">We run your reconciliation. You keep the cash it finds.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Service</h4>
+          <a href="../service/index.html">How the service works</a>
+          <a href="../service/how-it-works.html">The monthly process</a>
+          <a href="../leakage-calculator.html">Leakage Sizer</a>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <a href="../industries/index.html">All industries</a>
+          <a href="../industries/igaming-sportsbook.html">iGaming &amp; Sportsbook</a>
+          <a href="../industries/forex-cfd-brokers.html">Forex &amp; CFD Brokers</a>
+          <a href="../industries/crypto-exchanges.html">Crypto Exchanges</a>
+          <a href="../industries/emis-and-fintechs.html">EMIs &amp; Fintechs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Who it's for</h4>
+          <a href="../personas/index.html">All roles</a>
+          <a href="../personas/cfo-finance-director.html">CFO / Finance Director</a>
+          <a href="../personas/financial-controller.html">Financial Controller</a>
+          <a href="../personas/head-of-payments.html">Head of Payments</a>
+          <a href="../personas/compliance-risk.html">Compliance &amp; Risk</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site</h4>
+          <a href="../about.html">About &amp; Team</a>
+          <a href="../blog/index.html">Knowledge</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Recon1</span>
+        <span>info@recon1.co.uk • www.recon1.co.uk</span>
+      </div>
+    </div>
+  </footer>
 <script src="../assets/js/site-data.js"></script><script src="../assets/js/main.js"></script></body></html>

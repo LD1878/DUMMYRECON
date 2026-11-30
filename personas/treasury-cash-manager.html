@@ -8,22 +8,30 @@
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
 <body>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-mark">R1</span><span>Recon1</span></a><nav class="nav-links" aria-label="Primary">
-        <a href="../platform/index.html" class="">Platform</a>
-        <a href="../industries/index.html" class="">Industries</a>
-        <a href="../personas/index.html" class="active">Personas</a>
-        <a href="../leakage-calculator.html" class="">Leakage Sizer</a>
-        <a href="../blog/index.html" class="">Knowledge</a>
-        <a href="../about.html" class="">About</a>
-      </nav><a class="btn btn-primary btn-sm nav-links" href="../contact.html">Book Discovery</a><button class="menu-toggle" type="button" aria-expanded="false" data-menu-toggle>Menu</button></div><div class="mobile-nav" data-mobile-nav>
-      <a href="../platform/index.html">Platform</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">R1</span><span>Recon1</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../service/index.html">Service</a>
+        <a href="../industries/index.html">Industries</a>
+        <a href="../personas/index.html" class="active">Who it's for</a>
+        <a href="../leakage-calculator.html">Leakage Sizer</a>
+        <a href="../blog/index.html">Knowledge</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-links" href="../contact.html">Book Discovery</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" data-menu-toggle>Menu</button>
+    </div>
+    <div class="mobile-nav" data-mobile-nav>
+      <a href="../service/index.html">Service</a>
       <a href="../industries/index.html">Industries</a>
-      <a href="../personas/index.html">Personas</a>
+      <a href="../personas/index.html">Who it's for</a>
       <a href="../leakage-calculator.html">Leakage Sizer</a>
       <a href="../blog/index.html">Knowledge</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Book Discovery</a>
-    </div></header>
+    </div>
+  </header>
 
 <section class="page-hero"><div class="container">
   <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../personas/index.html">Personas</a> / <span>Treasury / Cash Manager</span></div>
@@ -46,27 +54,31 @@
     <div class="persona-split">
       <div class="grid-2" style="gap:1.2rem;"><div class="card"><div><span class="pill">Visibility</span><h3>Cash is spread across PSPs and wallets</h3><p>Available cash is a guess once you leave the bank statement.</p></div></div><div class="card"><div><span class="pill">MIDs</span><h3>Legacy accounts still hold balances</h3><p>Old providers and dormant MIDs sit outside the cash ladder.</p></div></div><div class="card"><div><span class="pill">Reserves</span><h3>Rolling reserves past due still look “held”</h3><p>Working capital is trapped until someone tracks release dates against the contract.</p></div></div><div class="card"><div><span class="pill">FX</span><h3>Conversion eats the forecast</h3><p>Settlement FX mark-up does not show as a treasury variance until it is too late to challenge.</p></div></div></div>
       
-<div class="diagram-card">
-  <p class="diagram-kicker">Cash you can see vs cash you cannot spend</p>
-  <svg viewBox="0 0 560 300" role="img" aria-labelledby="tre-diag-title tre-diag-desc">
-    <title id="tre-diag-title">Available bank cash versus trapped PSP cash</title>
-    <desc id="tre-diag-desc">Treasury systems show bank cash. PSP balances, unreleased reserves and FX drag sit outside that view until matched.</desc>
-    <text x="16" y="28" font-size="12" font-weight="700" fill="#64748b">What most treasury views show</text>
-    <rect x="16" y="40" width="220" height="36" rx="8" fill="#0f766e"/>
-    <text x="126" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Bank cash</text>
-    <text x="16" y="112" font-size="12" font-weight="700" fill="#0c192c">What Recon1 adds</text>
-    <rect x="16" y="124" width="160" height="36" rx="8" fill="#0c192c"/>
-    <text x="96" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">PSP balances</text>
-    <rect x="184" y="124" width="150" height="36" rx="8" fill="#0c192c"/>
-    <text x="259" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">Wallets / MIDs</text>
-    <rect x="342" y="124" width="202" height="36" rx="8" fill="#0c192c"/>
-    <text x="443" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">Unreleased reserves</text>
-    <rect x="16" y="188" width="528" height="72" rx="10" fill="#e6f4f1" stroke="#0f766e"/>
-    <text x="280" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">One daily view of cash that is actually yours</text>
-    <text x="280" y="240" text-anchor="middle" font-size="12" fill="#475569">plus FX conversion checked against market, not the PSP rate</text>
-  </svg>
-  <p class="diagram-caption">Forecasts fail when cash is sitting in a PSP, a forgotten MID, or a reserve past its release date.</p>
-</div>
+<figure class="shot" aria-label="Dummy recon console for Northstar Gaming">
+  <div class="shot-chrome"><div class="shot-dots"><span></span><span></span><span></span></div><div class="shot-url">app.recon1.co.uk / northstar / today</div></div>
+  <div class="shot-body">
+    <div class="app-top"><strong>Recon1 · Northstar Gaming</strong><span class="app-meta">30 Nov 2026 · live · 14 PSPs</span></div>
+    <div class="app-banner">Your recon manager closed 11 breaks before 09:00 · <span>£47,210 recovered this week</span></div>
+    <div class="kpis">
+      <div class="kpi ok"><div class="k">Matched</div><div class="v">98.4%</div><div class="s">1.14m txns this month</div></div>
+      <div class="kpi warn"><div class="k">Open exceptions</div><div class="v">47</div><div class="s">12 with the PSP, 35 with us</div></div>
+      <div class="kpi danger"><div class="k">Cash at risk</div><div class="v">£312k</div><div class="s">Short settlements + fee drift</div></div>
+      <div class="kpi warn"><div class="k">Reserves past due</div><div class="v">£2.41m</div><div class="s">Worldpay + Paysafe holdbacks</div></div>
+    </div>
+    <table class="shot-table">
+      <thead><tr><th>Source</th><th>What broke</th><th>Owner</th><th>Status</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr class="highlight"><td>Worldpay</td><td>Rolling reserve past release date</td><td class="who">Priya · Recon1</td><td><span class="badge badge-chase">Chasing PSP</span></td><td class="num">£184,220</td></tr>
+        <tr><td>Checkout.com</td><td>FX mark-up 42bps over contract</td><td class="who">Priya · Recon1</td><td><span class="badge badge-open">Evidenced</span></td><td class="num">£28,410</td></tr>
+        <tr><td>Adyen</td><td>Settlement £12,904 short vs capture</td><td class="who">Priya · Recon1</td><td><span class="badge badge-open">Investigating</span></td><td class="num">£12,904</td></tr>
+        <tr><td>Nuvei</td><td>Fee 2.15% vs contracted 1.90%</td><td class="who">Priya · Recon1</td><td><span class="badge badge-chase">Rate-card pack</span></td><td class="num">£9,640</td></tr>
+        <tr><td>Paysafe</td><td>Duplicate withdrawal reversed</td><td class="who">Priya · Recon1</td><td><span class="badge badge-done">Recovered</span></td><td class="num">£4,180</td></tr>
+      </tbody>
+    </table>
+    <div class="shot-foot"><span>You see this. You don't work it.</span><span>Dummy example · illustrative figures</span></div>
+  </div>
+</figure>
+<p class="shot-caption">Dummy console. Same six leak types we size on this site — already being worked by the Recon1 team.</p>
 
     </div>
   </div>
@@ -83,7 +95,7 @@
     <span class="eyebrow">How Recon1 helps</span>
     <h2>Match the sources treasury never sees.</h2>
   </div></div>
-  <div class="container grid-2"><div class="card"><div><span class="pill">Match</span><h3>PSPs, wallets, and legacy accounts</h3><p>Multi-source matching including crypto wallets and old MIDs, not just the operating bank.</p></div><a class="card-link" href="../platform/index.html">Platform overview →</a></div><div class="card"><div><span class="pill">Reserves</span><h3>Release tracking against signed terms</h3><p>Unreleased rolling reserves surfaced with the dates in the contract.</p></div><a class="card-link" href="../blog/unreleased-rolling-reserves-guide.html">Reserves guide →</a></div><div class="card"><div><span class="pill">FX</span><h3>Benchmark settlement conversion</h3><p>Mark-up on cross-currency flows compared to market, then investigated.</p></div><a class="card-link" href="../blog/fx-leakage-in-multi-currency-settlements.html">FX leakage guide →</a></div><div class="card"><div><span class="pill">Size it</span><h3>Reserves and FX are the two big inputs</h3><p>The Leakage Sizer is built around volume, FX share, and held rolling reserves.</p></div><a class="card-link" href="../leakage-calculator.html">Open Leakage Sizer →</a></div></div>
+  <div class="container grid-2"><div class="card"><div><span class="pill">Match</span><h3>PSPs, wallets, and legacy accounts</h3><p>Multi-source matching including crypto wallets and old MIDs, not just the operating bank.</p></div><a class="card-link" href="../service/index.html">Platform overview →</a></div><div class="card"><div><span class="pill">Reserves</span><h3>Release tracking against signed terms</h3><p>Unreleased rolling reserves surfaced with the dates in the contract.</p></div><a class="card-link" href="../blog/unreleased-rolling-reserves-guide.html">Reserves guide →</a></div><div class="card"><div><span class="pill">FX</span><h3>Benchmark settlement conversion</h3><p>Mark-up on cross-currency flows compared to market, then investigated.</p></div><a class="card-link" href="../blog/fx-leakage-in-multi-currency-settlements.html">FX leakage guide →</a></div><div class="card"><div><span class="pill">Size it</span><h3>Reserves and FX are the two big inputs</h3><p>The Leakage Sizer is built around volume, FX share, and held rolling reserves.</p></div><a class="card-link" href="../leakage-calculator.html">Open Leakage Sizer →</a></div></div>
 </section>
 <section>
   <div class="container">
@@ -116,5 +128,46 @@
 </section>
 </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="../index.html" style="color:#fff;margin-bottom:0.6rem;"><span class="brand-mark" style="background:#0f766e;">R1</span><span>Recon1</span></a><p style="font-size:0.86rem;color:#94a3b8;">Match. Reconcile. Validate. Managed transaction reconciliation.</p></div><div class="footer-col"><h4>Platform</h4><a href="../platform/index.html">Platform Hub</a><a href="../platform/managed-service.html">Managed Service</a><a href="../platform/five-step-process.html">5-Step Process</a><a href="../leakage-calculator.html">Leakage Sizer</a></div><div class="footer-col"><h4>Industries</h4><a href="../industries/index.html">All Industries</a><a href="../industries/igaming-sportsbook.html">iGaming &amp; Sportsbook</a><a href="../industries/forex-cfd-brokers.html">Forex &amp; CFD Brokers</a><a href="../industries/crypto-exchanges.html">Crypto Exchanges</a><a href="../industries/emis-and-fintechs.html">EMIs &amp; Fintechs</a></div><div class="footer-col"><h4>Personas</h4><a href="../personas/index.html">All Personas</a><a href="../personas/cfo-finance-director.html">CFO / Finance Director</a><a href="../personas/financial-controller.html">Financial Controller</a><a href="../personas/head-of-payments.html">Head of Payments</a><a href="../personas/compliance-risk.html">Compliance &amp; Risk</a></div><div class="footer-col"><h4>Site</h4><a href="../about.html">About &amp; Team</a><a href="../blog/index.html">Knowledge</a><a href="../contact.html">Contact</a></div></div><div class="footer-bottom"><span>© 2026 Recon1 Starter Repo</span><span>info@recon1.co.uk • www.recon1.co.uk</span></div></div></footer>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" style="color:#fff;margin-bottom:0.6rem;"><span class="brand-mark" style="background:#0f766e;">R1</span><span>Recon1</span></a>
+          <p style="font-size:0.86rem;color:#94a3b8;">We run your reconciliation. You keep the cash it finds.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Service</h4>
+          <a href="../service/index.html">How the service works</a>
+          <a href="../service/how-it-works.html">The monthly process</a>
+          <a href="../leakage-calculator.html">Leakage Sizer</a>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <a href="../industries/index.html">All industries</a>
+          <a href="../industries/igaming-sportsbook.html">iGaming &amp; Sportsbook</a>
+          <a href="../industries/forex-cfd-brokers.html">Forex &amp; CFD Brokers</a>
+          <a href="../industries/crypto-exchanges.html">Crypto Exchanges</a>
+          <a href="../industries/emis-and-fintechs.html">EMIs &amp; Fintechs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Who it's for</h4>
+          <a href="../personas/index.html">All roles</a>
+          <a href="../personas/cfo-finance-director.html">CFO / Finance Director</a>
+          <a href="../personas/financial-controller.html">Financial Controller</a>
+          <a href="../personas/head-of-payments.html">Head of Payments</a>
+          <a href="../personas/compliance-risk.html">Compliance &amp; Risk</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site</h4>
+          <a href="../about.html">About &amp; Team</a>
+          <a href="../blog/index.html">Knowledge</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Recon1</span>
+        <span>info@recon1.co.uk • www.recon1.co.uk</span>
+      </div>
+    </div>
+  </footer>
 <script src="../assets/js/site-data.js"></script><script src="../assets/js/main.js"></script></body></html>

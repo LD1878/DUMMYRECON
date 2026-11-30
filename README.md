@@ -1,6 +1,8 @@
 # Recon1 Multi-Page GitHub Starter
 
-Multi-page static site structure ready to upload to a GitHub repository and host on GitHub Pages.
+Multi-page static site for Recon1, hosted on GitHub Pages.
+
+**Live site:** https://ld1878.github.io/DUMMYRECON/
 
 ## Folders & Files
 - `index.html`, `leakage-calculator.html`, `about.html`, `contact.html`
@@ -9,4 +11,8 @@ Multi-page static site structure ready to upload to a GitHub repository and host
 - `personas/` (`index.html` + 6 stakeholder role pages)
 - `blog/` (`index.html` + 4 starter articles)
 - `assets/css/styles.css`, `assets/js/site-data.js`, `assets/js/main.js`
-- `.github/workflows/pages.yml`
+
+## Hosting
+
+GitHub Pages is enabled on this repo with **Deploy from a branch** (`main` / root).
+Every push to `main` republishes the site automatically (no Actions deploy workflow needed).

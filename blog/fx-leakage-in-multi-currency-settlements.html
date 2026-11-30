@@ -1,23 +1,264 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>FX Conversion Leakage in Multi-Currency Settlements — Recon1</title><meta name="description" content="Benchmarking settlement FX conversion rates against market rates on cross-currency flows." /><link rel="stylesheet" href="../assets/css/styles.css" /></head><body>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-mark">R1</span><span>Recon1</span></a><nav class="nav-links" aria-label="Primary">
-        <a href="../platform/index.html" class="">Platform</a>
-        <a href="../industries/index.html" class="">Industries</a>
-        <a href="../personas/index.html" class="">Personas</a>
-        <a href="../leakage-calculator.html" class="">Leakage Sizer</a>
-        <a href="../blog/index.html" class="active">Blog</a>
-        <a href="../about.html" class="">About</a>
-      </nav><a class="btn btn-primary btn-sm nav-links" href="../contact.html">Book Discovery</a><button class="menu-toggle" type="button" aria-expanded="false" data-menu-toggle>Menu</button></div><div class="mobile-nav" data-mobile-nav>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FX Conversion Leakage in Multi-Currency Settlements — Recon1</title>
+  <meta name="description" content="How to find hidden FX mark-up on PSP settlements: benchmark conversion rates against the market, isolate spread vs. fee, and recover the difference." />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <div class="reading-progress" data-reading-progress></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">R1</span><span>Recon1</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../platform/index.html">Platform</a>
+        <a href="../industries/index.html">Industries</a>
+        <a href="../personas/index.html">Personas</a>
+        <a href="../leakage-calculator.html">Leakage Sizer</a>
+        <a href="../blog/index.html" class="active">Knowledge</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-links" href="../contact.html">Book Discovery</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" data-menu-toggle>Menu</button>
+    </div>
+    <div class="mobile-nav" data-mobile-nav>
       <a href="../platform/index.html">Platform</a>
       <a href="../industries/index.html">Industries</a>
       <a href="../personas/index.html">Personas</a>
       <a href="../leakage-calculator.html">Leakage Sizer</a>
-      <a href="../blog/index.html">Blog</a>
+      <a href="../blog/index.html">Knowledge</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Book Discovery</a>
-    </div></header>
-<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../blog/index.html">Blog</a> / <span>FX & Treasury</span></div><span class="eyebrow">FX & Treasury</span><h1>FX Conversion Leakage in Multi-Currency Settlements</h1><p>Benchmarking settlement FX conversion rates against market rates on cross-currency flows.</p></div></section>
-<main>
-<section><div class="container"><div class="card" style="max-width:76ch;"><div><p style="color:var(--ink);font-weight:500;">Benchmarking settlement FX conversion rates against market rates on cross-currency flows.</p><p>Placeholder starter article for your GitHub repository. Replace with full research, data examples, and internal links to your relevant industry and persona pages.</p></div><div style="display:flex;gap:0.75rem;flex-wrap:wrap;"><a class="btn btn-primary btn-sm" href="../leakage-calculator.html">Leakage Sizer</a><a class="btn btn-secondary btn-sm" href="../contact.html">Contact</a></div></div></div></section>
-</main>
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="../index.html" style="color:#fff;margin-bottom:0.6rem;"><span class="brand-mark" style="background:#0f766e;">R1</span><span>Recon1</span></a><p style="font-size:0.86rem;color:#94a3b8;">Match. Reconcile. Validate. Managed transaction reconciliation.</p></div><div class="footer-col"><h4>Platform</h4><a href="../platform/index.html">Platform Hub</a><a href="../platform/managed-service.html">Managed Service</a><a href="../platform/five-step-process.html">5-Step Process</a><a href="../leakage-calculator.html">Leakage Sizer</a></div><div class="footer-col"><h4>Industries</h4><a href="../industries/index.html">All Industries</a><a href="../industries/igaming-sportsbook.html">iGaming &amp; Sportsbook</a><a href="../industries/forex-cfd-brokers.html">Forex &amp; CFD Brokers</a><a href="../industries/crypto-exchanges.html">Crypto Exchanges</a><a href="../industries/emis-and-fintechs.html">EMIs &amp; Fintechs</a></div><div class="footer-col"><h4>Personas</h4><a href="../personas/index.html">All Personas</a><a href="../personas/cfo-finance-director.html">CFO / Finance Director</a><a href="../personas/financial-controller.html">Financial Controller</a><a href="../personas/head-of-payments.html">Head of Payments</a><a href="../personas/compliance-risk.html">Compliance &amp; Risk</a></div><div class="footer-col"><h4>Site</h4><a href="../about.html">About &amp; Team</a><a href="../blog/index.html">Blog Hub</a><a href="../contact.html">Contact</a></div></div><div class="footer-bottom"><span>© 2026 Recon1 Starter Repo</span><span>info@recon1.co.uk • www.recon1.co.uk</span></div></div></footer>
-<script src="../assets/js/site-data.js"></script><script src="../assets/js/main.js"></script></body></html>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Knowledge</a> / <span>FX & Treasury</span></div>
+      <div class="article-kicker">
+        <span class="eyebrow">FX & Treasury</span>
+        <span class="post-meta"><time datetime="2026-02-24">24 Feb 2026</time><span>10 min read</span></span>
+      </div>
+      <h1>FX Conversion Leakage in Multi-Currency Settlements</h1>
+      <p class="dek">If you settle in one currency and take payments in ten, the conversion rate on the statement is a commercial term — not a market fact. Most teams never check it.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../leakage-calculator.html">Size Your Leakage</a>
+        <a class="btn btn-secondary" href="index.html">All guides</a>
+      </div>
+    </div>
+  </section>
+  <main>
+    <div class="container article-layout">
+      <article class="article-body" data-article-body>
+        
+<p>Cross-border operators live on FX. Cards in EUR, wallets in USD, payouts in GBP, a functional currency somewhere else. Every one of those conversions is priced. The question is whether the price on the settlement file is the price you agreed — or a quiet mark-up that never hits a fee line.</p>
+<p>We regularly see 20–50 bps of extra spread on settlement conversion. On 30% of a £100m book, that is six figures a year. It rarely appears as “FX fee”. It appears as a worse rate.</p>
+
+<h2 id="where-it-hides">Where FX leakage hides</h2>
+<ul>
+  <li><strong>Settlement conversion.</strong> You are paid in GBP. The underlying sale was EUR. The PSP converts at “their rate” on the batch date.</li>
+  <li><strong>Scheme vs. PSP vs. treasury.</strong> Card schemes convert, the acquirer converts again, then your bank converts leftover balances. Three spreads, one sale.</li>
+  <li><strong>Weekend and holiday batches.</strong> A rate stamped Friday, applied Monday, with no published source.</li>
+  <li><strong>Payout FX.</strong> Player or seller withdrawals converted at a retail rate while deposits were taken at a wholesale one.</li>
+  <li><strong>“All-in” pricing.</strong> The rate card is silent on FX, so the portal’s default spread becomes policy.</li>
+</ul>
+<p>This is acute for <a href="../industries/crypto-exchanges.html">crypto exchanges</a> (fiat ramps), <a href="../industries/forex-cfd-brokers.html">brokers</a> (client deposits in many currencies), and anyone running multi-brand wallets.</p>
+
+<h2 id="benchmark">How to benchmark a settlement rate</h2>
+<p>You cannot audit a rate you cannot reconstruct. For each converted batch:</p>
+<ol class="steps">
+  <li>Take the source amount, source currency, target amount, target currency, and the timestamp on the settlement.</li>
+  <li>Pull a mid-market reference for that pair at that timestamp (ECB, WM/R, or your treasury platform’s feed — pick one and stay consistent).</li>
+  <li>Compute implied rate = target / source (watch the pair direction).</li>
+  <li>Spread in bps = (implied − mid) / mid × 10,000, signed so that a worse rate for you is positive leakage.</li>
+  <li>Multiply spread by notional. That is the cash overcharge on the batch.</li>
+</ol>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Batch</th><th>Notional</th><th>PSP rate</th><th>Mid</th><th>Spread</th><th>Leakage</th></tr></thead>
+    <tbody>
+      <tr><td>EUR→GBP, Tue 10:14</td><td>€2.40m</td><td>0.8481</td><td>0.8520</td><td>46 bps</td><td>~£9.4k</td></tr>
+      <tr><td>USD→GBP, Tue 10:14</td><td>$1.10m</td><td>0.7610</td><td>0.7648</td><td>50 bps</td><td>~£4.2k</td></tr>
+      <tr><td>EUR→GBP, Sat batch</td><td>€890k</td><td>0.8440</td><td>0.8515</td><td>88 bps</td><td>~£6.6k</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>One noisy Saturday does not make a case. A 40–60 bps bias every week does. That is what you take to the account manager.</p>
+<div class="callout">
+  <strong>Do not mix fee and spread</strong>
+  <p>A 1.2% MDR and a 45 bp FX mark-up are different commercial terms. If you blend them, the PSP will “explain” the MDR and ignore the spread. Split the file.</p>
+</div>
+
+<h2 id="contract">What your contract probably says</h2>
+<p>Look for one of four patterns:</p>
+<ul>
+  <li><strong>Named source + cap.</strong> “ECB + 25 bps”. Auditable. Rare, and worth fighting for.</li>
+  <li><strong>Wholesale + margin.</strong> “Interbank + X”. Need to define whose interbank.</li>
+  <li><strong>PSP treasury rate.</strong> Unpublished. Treat as a red flag and demand a daily rate sheet.</li>
+  <li><strong>Silence.</strong> Then the portal wins. Put a rate clause in the next amendment.</li>
+</ul>
+<blockquote class="pullquote">If the rate is not named, you did not agree a rate. You agreed to be converted.</blockquote>
+
+<h2 id="process">A monthly FX validation process</h2>
+<ul>
+  <li>Ingest every converted settlement line, not just the GBP total.</li>
+  <li>Tag the pair, timestamp, and whether conversion happened at scheme, acquirer, or payout.</li>
+  <li>Score each line against the contracted cap (or against a 25–35 bp policy if the contract is silent).</li>
+  <li>Exceptions over the cap go to a recovery queue with notional and cash impact.</li>
+  <li>Share a one-page heatmap with <a href="../personas/treasury-cash-manager.html">treasury</a> and <a href="../personas/head-of-payments.html">payments</a>: pair, bps, £ impact, PSP.</li>
+</ul>
+<p>This is Validate in the <a href="payment-reconciliation-process.html">reconciliation process</a> — the step most software never reaches because it stops at “the totals match”. Totals can match and still be converted at the wrong rate.</p>
+
+<div class="inline-cta">
+  <div>
+    <h3>Size the FX line on your book</h3>
+    <p>Enter annual volume and the share that is cross-currency. The Leakage Sizer applies a conservative 20–50 bp range so you can see whether this is a conversation or a project.</p>
+  </div>
+  <a class="btn btn-primary" href="../leakage-calculator.html">Open Leakage Sizer</a>
+</div>
+
+<h2 id="treasury">What treasury should see</h2>
+<p>A useful FX leakage pack is not a 40-tab workbook. It is:</p>
+<ul>
+  <li>Cash impact this month vs. last, by PSP and pair</li>
+  <li>Rate vs. cap, with the five worst batches attached</li>
+  <li>A recommended action: reclaim, reprice, or move volume</li>
+</ul>
+<p>Once you can prove the spread, you have leverage. Volume is the only language most PSPs price in — and proof is what makes the threat credible.</p>
+<div class="callout callout-navy">
+  <strong>What Recon1 does here</strong>
+  <p>We match multi-currency settlements, stamp a reference rate, and flag conversion outside the contracted (or policy) band. The output is a reclaim file, not a chart.</p>
+</div>
+
+        <div class="article-end-nav">
+          <a class="card" href="unreleased-rolling-reserves-guide.html">
+            <span>Previous</span>
+            <strong>Unreleased rolling reserves</strong>
+          </a>
+          <a class="card" href="auditing-psp-fees-against-contract.html">
+            <span>Next</span>
+            <strong>Auditing PSP fees against contract</strong>
+          </a>
+        </div>
+      </article>
+      <aside class="article-aside">
+        <nav class="toc" data-toc aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#where-it-hides">Where FX leakage hides</a>
+          <a href="#benchmark">How to benchmark a settlement rate</a>
+          <a href="#contract">What your contract probably says</a>
+          <a href="#process">A monthly FX validation process</a>
+          <a href="#treasury">What treasury should see</a>
+        </nav>
+        <div class="sidebar-cta">
+          <h4>Size the leakage on your book</h4>
+          <p>Illustrative ranges for settlements, FX, fees, duplicates, and rolling reserves — from the volume you already know.</p>
+          <a class="btn btn-primary" href="../leakage-calculator.html">Open Leakage Sizer</a>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill">Keep reading</span>
+            <h3 style="margin-top:0.45rem;">More in Knowledge</h3>
+            <p>Six guides on the leak categories we actually recover.</p>
+          </div>
+          <a class="card-link" href="index.html">Browse all guides →</a>
+        </div>
+      </aside>
+    </div>
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Continue</span>
+            <h2>Related guides</h2>
+          </div>
+        </div>
+        <div class="related-grid">
+          <article class="post-card">
+            <div class="post-card-body">
+              <span class="pill">Fees & Contracts</span>
+              <h3>How to Audit PSP Fees Against Your Rate Card</h3>
+              <a class="card-link" href="auditing-psp-fees-against-contract.html">Read guide →</a>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-card-body">
+              <span class="pill">Reserves</span>
+              <h3>Unreleased Rolling Reserves</h3>
+              <a class="card-link" href="unreleased-rolling-reserves-guide.html">Read guide →</a>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-card-body">
+              <span class="pill">Process</span>
+              <h3>Payment Reconciliation Process</h3>
+              <a class="card-link" href="payment-reconciliation-process.html">Read guide →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="knowledge-cta">
+          <div>
+            <h2>Don’t guess the prize. Size it.</h2>
+            <p>Five minutes with annual volume, fee rate, FX share, and held reserves. Then book a discovery if the range is worth a conversation.</p>
+          </div>
+          <a class="btn btn-primary" href="../leakage-calculator.html">Open Leakage Sizer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" style="color:#fff;margin-bottom:0.6rem;">
+            <span class="brand-mark" style="background:#0f766e;">R1</span><span>Recon1</span>
+          </a>
+          <p style="font-size:0.86rem;color:#94a3b8;">Match. Reconcile. Validate. Managed transaction reconciliation.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="../platform/index.html">Platform Hub</a>
+          <a href="../platform/managed-service.html">Managed Service</a>
+          <a href="../platform/five-step-process.html">5-Step Process</a>
+          <a href="../leakage-calculator.html">Leakage Sizer</a>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <a href="../industries/index.html">All Industries</a>
+          <a href="../industries/igaming-sportsbook.html">iGaming &amp; Sportsbook</a>
+          <a href="../industries/forex-cfd-brokers.html">Forex &amp; CFD Brokers</a>
+          <a href="../industries/crypto-exchanges.html">Crypto Exchanges</a>
+          <a href="../industries/emis-and-fintechs.html">EMIs &amp; Fintechs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Personas</h4>
+          <a href="../personas/index.html">All Personas</a>
+          <a href="../personas/cfo-finance-director.html">CFO / Finance Director</a>
+          <a href="../personas/financial-controller.html">Financial Controller</a>
+          <a href="../personas/head-of-payments.html">Head of Payments</a>
+          <a href="../personas/compliance-risk.html">Compliance &amp; Risk</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site</h4>
+          <a href="../about.html">About &amp; Team</a>
+          <a href="../blog/index.html">Knowledge</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Recon1</span>
+        <span>info@recon1.co.uk • www.recon1.co.uk</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/site-data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

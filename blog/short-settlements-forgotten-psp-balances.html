@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Short Settlements and Forgotten PSP Balances: Finding Cash You’re Owed — Recon1</title>
+  <meta name="description" content="How short and missing PSP settlements happen, how to prove the gap from your own transaction data, and how to recover balances left on dormant merchant accounts." />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <div class="reading-progress" data-reading-progress></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">R1</span><span>Recon1</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../platform/index.html">Platform</a>
+        <a href="../industries/index.html">Industries</a>
+        <a href="../personas/index.html">Personas</a>
+        <a href="../leakage-calculator.html">Leakage Sizer</a>
+        <a href="../blog/index.html" class="active">Knowledge</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-links" href="../contact.html">Book Discovery</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" data-menu-toggle>Menu</button>
+    </div>
+    <div class="mobile-nav" data-mobile-nav>
+      <a href="../platform/index.html">Platform</a>
+      <a href="../industries/index.html">Industries</a>
+      <a href="../personas/index.html">Personas</a>
+      <a href="../leakage-calculator.html">Leakage Sizer</a>
+      <a href="../blog/index.html">Knowledge</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Book Discovery</a>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Knowledge</a> / <span>Settlements</span></div>
+      <div class="article-kicker">
+        <span class="eyebrow">Settlements</span>
+        <span class="post-meta"><time datetime="2026-04-08">8 Apr 2026</time><span>10 min read</span></span>
+      </div>
+      <h1>Short Settlements and Forgotten PSP Balances: Finding Cash You’re Owed</h1>
+      <p class="dek">The settlement landed. It was just £18,440 light — or it landed in an account nobody has logged into since the last brand launch. Both are cash you already earned.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../leakage-calculator.html">Size Your Leakage</a>
+        <a class="btn btn-secondary" href="index.html">All guides</a>
+      </div>
+    </div>
+  </section>
+  <main>
+    <div class="container article-layout">
+      <article class="article-body" data-article-body>
+        
+<p>When people say “the PSP is holding our money”, they usually mean one of two things: yesterday’s settlement was short, or an old merchant account still has a balance. They need different evidence. They both belong on the same cash waterfall.</p>
+<p>Short and missing settlements are the £200k+ category on our leakage map. Forgotten balances sit next to it at £100k+. Duplicate withdrawals and refunds add another tail. None of these show up if you only reconcile the bank to the PSP’s PDF.</p>
+
+<h2 id="two-problems">Two different problems, same cash</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Short / missing settlement</th><th>Forgotten balance</th></tr></thead>
+    <tbody>
+      <tr><td>What it is</td><td>Expected batch did not arrive, or arrived light</td><td>A residual sitting on a MID you no longer watch</td></tr>
+      <tr><td>Typical cause</td><td>Fees, reserves, chargebacks, FX, cut-off, or a failed payout</td><td>Brand sunset, MID migration, entity change, unused sandbox-that-went-live</td></tr>
+      <tr><td>Evidence</td><td>Your sales vs. their settlement, line by line</td><td>Portal balance + last movement date + legal owner</td></tr>
+      <tr><td>Clock</td><td>Days. Tickets go stale after a cycle.</td><td>Months to years. Nobody is in a hurry but you.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="short">Proving a short settlement</h2>
+<p>Start from <em>your</em> captured transactions, not from their file. If you start from their file you can only find errors they already know about.</p>
+<ol class="steps">
+  <li><strong>Build expected cash.</strong> Captured sales − refunds − chargebacks − contracted fees − contracted reserve hold ± contracted FX. That is the expected settlement.</li>
+  <li><strong>Match the bank receipt</strong> to a settlement ID. No ID, no match — it is missing, not “probably in that lump”.</li>
+  <li><strong>Split the variance</strong> into explained (known fees, known reserve, known FX) and unexplained.</li>
+  <li><strong>Age unexplained items.</strong> Same-day cut-off misses should clear next cycle. Anything still open after two cycles is a claim.</li>
+</ol>
+<p>Common “explained” items that are actually not:</p>
+<ul>
+  <li>A reserve hold at a rate above the contract — see <a href="unreleased-rolling-reserves-guide.html">rolling reserves</a>.</li>
+  <li>An FX conversion inside the settlement with no rate — see <a href="fx-leakage-in-multi-currency-settlements.html">FX leakage</a>.</li>
+  <li>A fee code you never mapped — see <a href="auditing-psp-fees-against-contract.html">fee audits</a>.</li>
+  <li>A batch split across two days with one side never paid.</li>
+</ul>
+<div class="callout">
+  <strong>Tolerance is not a strategy</strong>
+  <p>A £50 tolerance on 2,000 batches is £100k of designed-in blindness. Use a tight tolerance for matching, then a separate materiality for chase. Do not conflate them.</p>
+</div>
+
+<h2 id="forgotten">Finding forgotten PSP balances</h2>
+<p>Do this as a quarterly control, not when a new CFO asks “how many PSPs do we have?”</p>
+<ul>
+  <li>Legal and payments: list every contracting entity, every MID, every currency account, live or not.</li>
+  <li>Log into every portal. Screenshot the available balance, rolling reserve, and last payout date.</li>
+  <li>Trace last payout to the bank. If you cannot, the money is not in your control.</li>
+  <li>Dormant + balance &gt; £0 is a recovery item. Dormant + balance = £0 still needs the account closed so it cannot resurrect.</li>
+</ul>
+<p>This is especially messy after M&amp;A, a licence move, or a “temporary” second acquirer that became permanent. <a href="../industries/emis-and-fintechs.html">EMIs</a> and <a href="../industries/marketplaces-and-subscriptions.html">marketplaces</a> collect partner accounts the same way.</p>
+<blockquote class="pullquote">If nobody has the password, it is not a zero balance. It is an unreconciled one.</blockquote>
+
+<h2 id="duplicates">Duplicates, refunds, and double pays</h2>
+<p>The last leakage line on our map is small per item and ugly in aggregate: duplicate withdrawals, duplicate refunds, payouts sent twice after a timeout. Catch them by matching payout instructions to bank debits <em>and</em> to the customer’s ledger — a three-way match, not a two-way one.</p>
+<p>A timeout-and-retry without an idempotency key is the usual root cause. The recon team should not be the ones discovering it six weeks later, but they often are.</p>
+
+<div class="inline-cta">
+  <div>
+    <h3>Put a number on settlement gaps</h3>
+    <p>The Leakage Sizer estimates short/missing settlements at 5–20 bps of annual volume, plus the duplicate tail. It is illustrative — and usually enough to get a mandate to look properly.</p>
+  </div>
+  <a class="btn btn-primary" href="../leakage-calculator.html">Open Leakage Sizer</a>
+</div>
+
+<h2 id="operating">Make it a control, not a project</h2>
+<ul>
+  <li>Daily: expected vs. received settlements, unexplained aged out of T+2.</li>
+  <li>Weekly: open claims by PSP, cash at risk, owner, next action.</li>
+  <li>Quarterly: full MID census, including dormant, with portal balances attached.</li>
+</ul>
+<p>That operating rhythm is what a <a href="../personas/financial-controller.html">financial controller</a> actually needs for close — not a dashboard of green ticks on files that never left the PSP. Pair it with the <a href="payment-reconciliation-process.html">five-step process</a> so short settlements are a match exception, not a surprise on the bank rec.</p>
+<div class="callout callout-navy">
+  <strong>What Recon1 does here</strong>
+  <p>We match your captures to their settlements to your bank, flag shorts the same day, and keep a live register of every MID balance — including the ones nobody has logged into since 2023.</p>
+</div>
+
+        <div class="article-end-nav">
+          <a class="card" href="auditing-psp-fees-against-contract.html">
+            <span>Previous</span>
+            <strong>Auditing PSP fees against contract</strong>
+          </a>
+          <a class="card" href="payment-reconciliation-process.html">
+            <span>Next</span>
+            <strong>Payment reconciliation process</strong>
+          </a>
+        </div>
+      </article>
+      <aside class="article-aside">
+        <nav class="toc" data-toc aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#two-problems">Two different problems, same cash</a>
+          <a href="#short">Proving a short settlement</a>
+          <a href="#forgotten">Finding forgotten PSP balances</a>
+          <a href="#duplicates">Duplicates, refunds, and double pays</a>
+          <a href="#operating">Make it a control, not a project</a>
+        </nav>
+        <div class="sidebar-cta">
+          <h4>Size the leakage on your book</h4>
+          <p>Illustrative ranges for settlements, FX, fees, duplicates, and rolling reserves — from the volume you already know.</p>
+          <a class="btn btn-primary" href="../leakage-calculator.html">Open Leakage Sizer</a>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill">Keep reading</span>
+            <h3 style="margin-top:0.45rem;">More in Knowledge</h3>
+            <p>Six guides on the leak categories we actually recover.</p>
+          </div>
+          <a class="card-link" href="index.html">Browse all guides →</a>
+        </div>
+      </aside>
+    </div>
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Continue</span>
+            <h2>Related guides</h2>
+          </div>
+        </div>
+        <div class="related-grid">
+          <article class="post-card">
+            <div class="post-card-body">
+              <span class="pill">Reserves</span>
+              <h3>Unreleased Rolling Reserves</h3>
+              <a class="card-link" href="unreleased-rolling-reserves-guide.html">Read guide →</a>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-card-body">
+              <span class="pill">Fees & Contracts</span>
+              <h3>Audit PSP Fees Against Contract</h3>
+              <a class="card-link" href="auditing-psp-fees-against-contract.html">Read guide →</a>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-card-body">
+              <span class="pill">Process</span>
+              <h3>Payment Reconciliation Process</h3>
+              <a class="card-link" href="payment-reconciliation-process.html">Read guide →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="knowledge-cta">
+          <div>
+            <h2>Don’t guess the prize. Size it.</h2>
+            <p>Five minutes with annual volume, fee rate, FX share, and held reserves. Then book a discovery if the range is worth a conversation.</p>
+          </div>
+          <a class="btn btn-primary" href="../leakage-calculator.html">Open Leakage Sizer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" style="color:#fff;margin-bottom:0.6rem;">
+            <span class="brand-mark" style="background:#0f766e;">R1</span><span>Recon1</span>
+          </a>
+          <p style="font-size:0.86rem;color:#94a3b8;">Match. Reconcile. Validate. Managed transaction reconciliation.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="../platform/index.html">Platform Hub</a>
+          <a href="../platform/managed-service.html">Managed Service</a>
+          <a href="../platform/five-step-process.html">5-Step Process</a>
+          <a href="../leakage-calculator.html">Leakage Sizer</a>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <a href="../industries/index.html">All Industries</a>
+          <a href="../industries/igaming-sportsbook.html">iGaming &amp; Sportsbook</a>
+          <a href="../industries/forex-cfd-brokers.html">Forex &amp; CFD Brokers</a>
+          <a href="../industries/crypto-exchanges.html">Crypto Exchanges</a>
+          <a href="../industries/emis-and-fintechs.html">EMIs &amp; Fintechs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Personas</h4>
+          <a href="../personas/index.html">All Personas</a>
+          <a href="../personas/cfo-finance-director.html">CFO / Finance Director</a>
+          <a href="../personas/financial-controller.html">Financial Controller</a>
+          <a href="../personas/head-of-payments.html">Head of Payments</a>
+          <a href="../personas/compliance-risk.html">Compliance &amp; Risk</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site</h4>
+          <a href="../about.html">About &amp; Team</a>
+          <a href="../blog/index.html">Knowledge</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Recon1</span>
+        <span>info@recon1.co.uk • www.recon1.co.uk</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/site-data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

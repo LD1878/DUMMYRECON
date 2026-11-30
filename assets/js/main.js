@@ -72,9 +72,48 @@
     });
   }
 
+  function initReadingProgress() {
+    var bar = document.querySelector('[data-reading-progress]');
+    var article = document.querySelector('[data-article-body]');
+    if (!bar || !article) return;
+    function update() {
+      var rect = article.getBoundingClientRect();
+      var total = article.offsetHeight - window.innerHeight;
+      var scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+      bar.style.width = (scrolled / Math.max(total, 1) * 100) + '%';
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  function initArticleToc() {
+    var links = document.querySelectorAll('[data-toc] a[href^="#"]');
+    if (!links.length) return;
+    var headings = [];
+    links.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) headings.push({ id: id, el: el, link: link });
+    });
+    if (!headings.length) return;
+    function setActive() {
+      var current = headings[0];
+      headings.forEach(function (item) {
+        if (item.el.getBoundingClientRect().top <= 120) current = item;
+      });
+      headings.forEach(function (item) {
+        item.link.classList.toggle('active', item === current);
+      });
+    }
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initMobileMenu();
     initLeakageCalculator();
     initBlogFilters();
+    initReadingProgress();
+    initArticleToc();
   });
 })();

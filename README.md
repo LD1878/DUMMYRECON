@@ -9,7 +9,7 @@ Multi-page static site for Recon1, hosted on GitHub Pages.
 - `platform/` (`index.html`, `managed-service.html`, `five-step-process.html`)
 - `industries/` (`index.html` + 6 vertical pages)
 - `personas/` (`index.html` + 6 stakeholder role pages)
-- `blog/` (`index.html` + 4 starter articles)
+- `blog/` Knowledge hub (`index.html` + 6 guides)
 - `assets/css/styles.css`, `assets/js/site-data.js`, `assets/js/main.js`
 
 ## Hosting

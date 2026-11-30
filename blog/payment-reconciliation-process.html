@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Reconciliation Process: Load, Match, Investigate, Reconcile, Validate — Recon1</title>
+  <meta name="description" content="A complete payment reconciliation process for high-volume PSP, bank, card, and wallet flows — the five steps that turn files into a proved balance and recovered cash." />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <div class="reading-progress" data-reading-progress></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">R1</span><span>Recon1</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../platform/index.html">Platform</a>
+        <a href="../industries/index.html">Industries</a>
+        <a href="../personas/index.html">Personas</a>
+        <a href="../leakage-calculator.html">Leakage Sizer</a>
+        <a href="../blog/index.html" class="active">Knowledge</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-links" href="../contact.html">Book Discovery</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" data-menu-toggle>Menu</button>
+    </div>
+    <div class="mobile-nav" data-mobile-nav>
+      <a href="../platform/index.html">Platform</a>
+      <a href="../industries/index.html">Industries</a>
+      <a href="../personas/index.html">Personas</a>
+      <a href="../leakage-calculator.html">Leakage Sizer</a>
+      <a href="../blog/index.html">Knowledge</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Book Discovery</a>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Knowledge</a> / <span>Process</span></div>
+      <div class="article-kicker">
+        <span class="eyebrow">Process</span>
+        <span class="post-meta"><time datetime="2026-05-06">6 May 2026</time><span>12 min read</span></span>
+      </div>
+      <h1>Payment Reconciliation Process: Load, Match, Investigate, Reconcile, Validate</h1>
+      <p class="dek">Month-end should not be the first time you discover a break. Here is the operating process high-volume payments businesses actually need — and where most stacks stop too early.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../leakage-calculator.html">Size Your Leakage</a>
+        <a class="btn btn-secondary" href="index.html">All guides</a>
+      </div>
+    </div>
+  </section>
+  <main>
+    <div class="container article-layout">
+      <article class="article-body" data-article-body>
+        
+<p>Search “payment reconciliation process” and you get a two-step cartoon: import the files, tick the matches. That is fine for a single Stripe account and a single bank. It collapses the moment you have six PSPs, three currencies, wallets, payouts, and a regulator who wants proof of client money.</p>
+<p>Recon1 runs five steps — <strong>Load, Match, Investigate, Reconcile, Validate</strong> — because matching without investigation leaves aged breaks, and reconciling without validation leaves contracted cash on the table.</p>
+
+<h2 id="why-five">Why five steps, not two</h2>
+<p>A match rate of 97% sounds healthy until you price the 3%. On £100m of throughput, 3% is £3m of items that still need a human. Software that only flags them has finished its job. Your close has not.</p>
+<p>The extra steps exist to answer three questions finance actually gets asked:</p>
+<ul>
+  <li>Can we prove opening-to-closing balances for every rail?</li>
+  <li>Why is this break still open, and who owns it?</li>
+  <li>Did we get the fees, FX, reserves, and settlements the contract promised?</li>
+</ul>
+<p>Those are the jobs of Investigate, Reconcile, and Validate. Skip them and you have a matching engine, not a reconciliation function. More on that in <a href="beyond-reconciliation-software-managed-resolution.html">why software alone leaves teams chasing breaks</a>.</p>
+
+<h2 id="load">1. Load</h2>
+<p>Ingest every source on a clock, not when someone remembers:</p>
+<ul>
+  <li>PSP settlement and transaction files (every MID, every currency)</li>
+  <li>Card scheme and acquirer reports where they differ from the PSP</li>
+  <li>Bank statements and faster-payment reports</li>
+  <li>Wallets and crypto on/off-ramps</li>
+  <li>Internal ledgers: sales, player or seller wallets, payout instructions</li>
+</ul>
+<p>Load means normalised, timestamped, and complete. A missing file is an exception on day one, not a “we’ll catch it at month-end”. Duplicate loads must be idempotent or you will invent breaks.</p>
+<div class="callout">
+  <strong>Completeness check</strong>
+  <p>Before matching, prove you have every file you expected. A 100% match on 80% of the files is a failed load, not a successful recon.</p>
+</div>
+
+<h2 id="match">2. Match</h2>
+<p>Match at the grain the cash moves: transaction to settlement to bank, with rules for rounding, partial captures, split settlements, and multi-rail payouts. Good matching is opinionated:</p>
+<ul>
+  <li>Deterministic IDs first (PSP txn ID, ARN, end-to-end payment ID).</li>
+  <li>Then fuzzy rules you can explain to an auditor (amount + date + last four, with a documented tolerance).</li>
+  <li>Never a silent many-to-many lump that “makes the total work”.</li>
+</ul>
+<p>Unmatched items become the worklist. That is the hand-off into Investigate — not a dump into a spreadsheet named <em>final_v7</em>.</p>
+
+<h2 id="investigate">3. Investigate</h2>
+<p>Every open break needs a cause, an owner, and a next action. Typical causes:</p>
+<ul>
+  <li>Timing (cut-off, weekend, timezone)</li>
+  <li>Missing file or late PSP report</li>
+  <li>Fee, FX, or reserve taken inside the settlement</li>
+  <li>Duplicate payout or refund</li>
+  <li>True short: they paid less than captured, with no contractual basis</li>
+</ul>
+<p>Investigation is where a managed team earns its keep. Someone has to write to the PSP, attach the IDs, and not drop the thread. The system should capture the correspondence so the next person (or the auditor) can see why an item aged.</p>
+<blockquote class="pullquote">An unexplained break is not a matching problem. It is an unfinished investigation.</blockquote>
+
+<h2 id="reconcile">4. Reconcile</h2>
+<p>Reconciliation is the proof: opening balance + in − out = closing balance, for each PSP, bank, wallet, and internal ledger — and the links between them. Controllers care about this more than match rate. So do <a href="../personas/compliance-risk.html">compliance</a> teams on client money and safeguarding.</p>
+<p>Output should be journal-ready: clean lines, named accounts, an audit trail from the journal back to the source file. If your recon lives only in the recon tool, you have not closed.</p>
+
+<h2 id="validate">5. Validate</h2>
+<p>This is the step almost every “recon platform” skips. Validation asks: even if the cash moved, was it the <em>right</em> cash?</p>
+<ul>
+  <li>Fees vs. signed rate card — <a href="auditing-psp-fees-against-contract.html">fee audit guide</a></li>
+  <li>FX vs. contracted or policy spread — <a href="fx-leakage-in-multi-currency-settlements.html">FX leakage guide</a></li>
+  <li>Reserves vs. release schedule — <a href="unreleased-rolling-reserves-guide.html">rolling reserves guide</a></li>
+  <li>Settlements vs. expected cash — <a href="short-settlements-forgotten-psp-balances.html">short settlements guide</a></li>
+</ul>
+<p>Validate is where leakage becomes a number you can take to a QBR. Without it, you have proved the PSP’s arithmetic. You have not proved they honoured the deal.</p>
+
+<div class="inline-cta">
+  <div>
+    <h3>After process, size the prize</h3>
+    <p>Once you can see the five leak categories, put volume, fee rate, FX share, and held reserves into the Leakage Sizer. It turns the process into a business case.</p>
+  </div>
+  <a class="btn btn-primary" href="../leakage-calculator.html">Open Leakage Sizer</a>
+</div>
+
+<h2 id="close">What “done” looks like at close</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Role</th><th>They can sign off when…</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../personas/financial-controller.html">Controller</a></td><td>Every rail has opening-to-closing proof; aged breaks have owners; journals are posted.</td></tr>
+      <tr><td><a href="../personas/cfo-finance-director.html">CFO</a></td><td>Leakage this period is quantified; recoveries are on the cash forecast.</td></tr>
+      <tr><td><a href="../personas/head-of-payments.html">Payments</a></td><td>Fee, FX, and reserve exceptions are in the PSP conversation, not a parking lot.</td></tr>
+      <tr><td>Compliance</td><td>The pack for client money / safeguarding is generated from the same recon, not rebuilt in Word.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Run this daily on high-volume rails and month-end becomes a confirmation, not an excavation. That is the point of the <a href="../platform/five-step-process.html">platform process</a> — and of having a team that works the exceptions instead of admiring them.</p>
+<div class="callout callout-navy">
+  <strong>What Recon1 does here</strong>
+  <p>The engine loads and matches. The team investigates, proves balances, and validates against contract. You get a close pack, not a queue.</p>
+</div>
+
+        <div class="article-end-nav">
+          <a class="card" href="short-settlements-forgotten-psp-balances.html">
+            <span>Previous</span>
+            <strong>Short settlements and forgotten balances</strong>
+          </a>
+          <a class="card" href="beyond-reconciliation-software-managed-resolution.html">
+            <span>Next</span>
+            <strong>Why software alone is not enough</strong>
+          </a>
+        </div>
+      </article>
+      <aside class="article-aside">
+        <nav class="toc" data-toc aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#why-five">Why five steps, not two</a>
+          <a href="#load">1. Load</a>
+          <a href="#match">2. Match</a>
+          <a href="#investigate">3. Investigate</a>
+          <a href="#reconcile">4. Reconcile</a>
+          <a href="#validate">5. Validate</a>
+          <a href="#close">What “done” looks like at close</a>
+        </nav>
+        <div class="sidebar-cta">
+          <h4>Size the leakage on your book</h4>
+          <p>Illustrative ranges for settlements, FX, fees, duplicates, and rolling reserves — from the volume you already know.</p>
+          <a class="btn btn-primary" href="../leakage-calculator.html">Open Leakage Sizer</a>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill">Keep reading</span>
+            <h3 style="margin-top:0.45rem;">More in Knowledge</h3>
+            <p>Six guides on the leak categories we actually recover.</p>
+          </div>
+          <a class="card-link" href="index.html">Browse all guides →</a>
+        </div>
+      </aside>
+    </div>
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Continue</span>
+            <h2>Related guides</h2>
+          </div>
+        </div>
+        <div class="related-grid">
+          <article class="post-card">
+            <div class="post-card-body">
+              <span class="pill">Operating Model</span>
+              <h3>Why software alone leaves teams chasing breaks</h3>
+              <a class="card-link" href="beyond-reconciliation-software-managed-resolution.html">Read guide →</a>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-card-body">
+              <span class="pill">Settlements</span>
+              <h3>Short Settlements and Forgotten Balances</h3>
+              <a class="card-link" href="short-settlements-forgotten-psp-balances.html">Read guide →</a>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-card-body">
+              <span class="pill">Reserves</span>
+              <h3>Unreleased Rolling Reserves</h3>
+              <a class="card-link" href="unreleased-rolling-reserves-guide.html">Read guide →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="knowledge-cta">
+          <div>
+            <h2>Don’t guess the prize. Size it.</h2>
+            <p>Five minutes with annual volume, fee rate, FX share, and held reserves. Then book a discovery if the range is worth a conversation.</p>
+          </div>
+          <a class="btn btn-primary" href="../leakage-calculator.html">Open Leakage Sizer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" style="color:#fff;margin-bottom:0.6rem;">
+            <span class="brand-mark" style="background:#0f766e;">R1</span><span>Recon1</span>
+          </a>
+          <p style="font-size:0.86rem;color:#94a3b8;">Match. Reconcile. Validate. Managed transaction reconciliation.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="../platform/index.html">Platform Hub</a>
+          <a href="../platform/managed-service.html">Managed Service</a>
+          <a href="../platform/five-step-process.html">5-Step Process</a>
+          <a href="../leakage-calculator.html">Leakage Sizer</a>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <a href="../industries/index.html">All Industries</a>
+          <a href="../industries/igaming-sportsbook.html">iGaming &amp; Sportsbook</a>
+          <a href="../industries/forex-cfd-brokers.html">Forex &amp; CFD Brokers</a>
+          <a href="../industries/crypto-exchanges.html">Crypto Exchanges</a>
+          <a href="../industries/emis-and-fintechs.html">EMIs &amp; Fintechs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Personas</h4>
+          <a href="../personas/index.html">All Personas</a>
+          <a href="../personas/cfo-finance-director.html">CFO / Finance Director</a>
+          <a href="../personas/financial-controller.html">Financial Controller</a>
+          <a href="../personas/head-of-payments.html">Head of Payments</a>
+          <a href="../personas/compliance-risk.html">Compliance &amp; Risk</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site</h4>
+          <a href="../about.html">About &amp; Team</a>
+          <a href="../blog/index.html">Knowledge</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Recon1</span>
+        <span>info@recon1.co.uk • www.recon1.co.uk</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/site-data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
